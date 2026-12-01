@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        padding: 0;
+        margin: 0px;
+        box-sizing: border-box;
+      }
+      div {
+        border: 2px black solid;
+        width: 50vw;
+        height: 30vh;
+        /* padding: 10px; */
+        text-align: center;
+        align-content: center;
+        margin: 100px auto;
+        font-size: 200%;
+        color: rgb(48, 48, 129);
+      }
+      h1 {
+        text-align: center;
+        color: rgb(60, 60, 116);
+      }
+      button {
+        display: block;
+        margin: 0 auto;
+        padding: 10px 20px;
+        background-color: rgb(60, 60, 116);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+
+
+  </head>
+  <body>
+    <h1 id="heading">Welcome This Platform Helps You To Find New Facts</h1>
+    <div>Click the button for a new facts!</div>
+    <button>click for Facts</button>
+
+
+
+    <script>
+      let btn = document.querySelector("button");
+      let div = document.querySelector("div");
+      btn.addEventListener("click", () => {
+        let url = "https://catfact.ninja/fact";
+        fetch(url)
+          .then((res) => {
+            return res.json();
+          })
+          .then((data) => {
+            div.textContent = data.fact;
+          });
+      });
+    </script>
+
+
+
+  </body>
+</html>
